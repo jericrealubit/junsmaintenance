@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+
+import { QuoteForm } from "@/components/site/quote-form";
+import { siteConfig } from "@/lib/constants";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: `Request a quote from ${siteConfig.name}.`,
+};
+
+export default function ContactPage() {
+  return (
+    <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+      <h1 className="mb-4 font-heading text-4xl font-bold text-brand-navy">
+        Get a Free Quote
+      </h1>
+      <p className="mb-10 max-w-2xl text-muted-foreground">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder
+        intro copy — written in PLAN.md Phase 3.
+      </p>
+
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <QuoteForm />
+        </div>
+
+        <div className="flex flex-col gap-8">
+          <div>
+            <h2 className="mb-2 font-heading text-xl font-semibold">
+              Contact Details
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              <a href={siteConfig.phoneHref} className="hover:text-brand-navy">
+                {siteConfig.phone}
+              </a>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              <a href={`mailto:${siteConfig.email}`} className="hover:text-brand-navy">
+                {siteConfig.email}
+              </a>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {siteConfig.address.suburb}, {siteConfig.address.state}{" "}
+              {siteConfig.address.postcode}
+            </p>
+          </div>
+
+          <div>
+            <h2 className="mb-2 font-heading text-xl font-semibold">
+              Service Area
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Lorem ipsum — suburb list pending confirmation (see PLAN.md
+              &gt; Blocking Items).
+            </p>
+          </div>
+
+          <div>
+            <h2 className="mb-2 font-heading text-xl font-semibold">
+              Map
+            </h2>
+            <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground">
+              Map embed placeholder
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
