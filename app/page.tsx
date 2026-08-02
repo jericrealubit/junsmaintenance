@@ -51,16 +51,14 @@ export default function Home() {
     <div className="flex flex-col">
       <Hero
         heading={siteConfig.name}
-        subheading="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation."
+        subheading="Perth's trusted tradesman for bricklaying, concreting, paving, tiling, rendering, and general home maintenance. With 17+ years of hands-on experience, we deliver quality workmanship you can rely on — done right the first time."
         primaryCta={{ label: "Get a Free Quote", href: "/contact" }}
         secondaryCta={{ label: "View Services", href: "/services" }}
       />
 
       {/* Why choose us — white */}
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="mb-8 font-heading text-3xl font-bold">
-          Why Choose Us
-        </h2>
+        <h2 className="mb-8 font-heading text-3xl font-bold">Why Choose Us</h2>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {valueProps.map((prop, i) => {
             const accent = getAccent(i);

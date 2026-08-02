@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/lib/constants";
 
 type HeroCta = {
   label: string;
@@ -78,6 +80,19 @@ export function Hero({ heading, subheading, primaryCta, secondaryCta }: HeroProp
             )}
           </div>
         )}
+        <Link
+          href={siteConfig.social.hipages}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 flex items-center gap-2 transition-opacity hover:opacity-80"
+        >
+          <span className="flex items-center gap-0.5" aria-hidden="true">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="size-4 fill-current text-brand-orange" />
+            ))}
+          </span>
+          <span className="text-sm font-medium text-white/90">5.0 (39 hipages reviews)</span>
+        </Link>
       </div>
     </section>
   );

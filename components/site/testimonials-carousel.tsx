@@ -1,3 +1,8 @@
+"use client";
+
+import { useState, useSyncExternalStore } from "react";
+import Autoplay from "embla-carousel-autoplay";
+
 import {
   Carousel,
   CarouselContent,
@@ -16,10 +21,37 @@ const featuredTestimonials = testimonials.filter(
   (t) => t.quote !== AUTO_GENERATED_QUOTE && t.quote.length > 20
 );
 
+function subscribeToReducedMotion(onChange: () => void) {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function usePrefersReducedMotion() {
+  return useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    () => false // server snapshot — no matchMedia during SSR
+  );
+}
+
 export function TestimonialsCarousel() {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [autoplay] = useState(() =>
+    Autoplay({ delay: 4000, stopOnMouseEnter: true, stopOnInteraction: false })
+  );
+
   return (
     <div className="sm:px-12">
-      <Carousel opts={{ align: "start" }} className="w-full">
+      <Carousel
+        opts={{ align: "start", loop: true }}
+        plugins={prefersReducedMotion ? [] : [autoplay]}
+        className="w-full"
+      >
         <CarouselContent>
           {featuredTestimonials.map((testimonial, i) => (
             <CarouselItem key={i} className="sm:basis-1/2 lg:basis-1/3">
