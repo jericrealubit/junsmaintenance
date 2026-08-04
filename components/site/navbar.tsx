@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -54,8 +54,15 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Button asChild className="hidden md:inline-flex">
-          <Link href="/contact">Get a Quote</Link>
+        <Button
+          asChild
+          size="icon"
+          aria-label={`Call ${siteConfig.shortName}`}
+          className="size-11 shrink-0 rounded-full bg-brand-orange text-white hover:bg-brand-orange/90"
+        >
+          <a href={siteConfig.phoneHref}>
+            <Phone className="size-5" />
+          </a>
         </Button>
 
         <Sheet>

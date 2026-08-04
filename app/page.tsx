@@ -66,7 +66,7 @@ export default function Home() {
             return (
               <Card
                 key={prop.title}
-                className={`border-t-4 ${accent.border} shadow-sm transition-shadow hover:shadow-md`}
+                className={`border-t-4 ${accent.border} ${accent.surface} shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md`}
               >
                 <CardHeader>
                   <div
@@ -90,7 +90,7 @@ export default function Home() {
             <h2 className="font-heading text-3xl font-bold">Our Services</h2>
             <Link
               href="/services"
-              className="text-sm font-medium text-brand-navy hover:underline"
+              className="text-sm font-medium text-brand-orange hover:underline"
             >
               View All Services &rarr;
             </Link>
@@ -120,7 +120,7 @@ export default function Home() {
               PLAN.md &gt; Blocking Items).
             </p>
           </div>
-          <div className="mx-auto flex size-32 shrink-0 items-center justify-center rounded-full bg-brand-navy shadow-lg md:mx-0">
+          <div className="mx-auto flex size-32 shrink-0 items-center justify-center rounded-full bg-brand-orange shadow-lg md:mx-0">
             <MapPin className="size-14 text-white" />
           </div>
         </div>

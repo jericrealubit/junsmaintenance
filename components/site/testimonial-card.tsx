@@ -24,9 +24,9 @@ export function TestimonialCard({
   const accent = getAccent(index);
 
   return (
-    <Card className="h-full shadow-md">
+    <Card className={`h-full shadow-md ${accent.surface}`}>
       <CardContent className="flex h-full flex-col gap-4">
-        <Quote className="size-9 text-brand-navy/15" fill="currentColor" />
+        <Quote className="size-9 text-brand-charcoal/15" fill="currentColor" />
         <div className="flex gap-0.5" aria-hidden="true">
           {Array.from({ length: 5 }).map((_, i) => (
             <Star key={i} className="size-4 fill-brand-orange text-brand-orange" />

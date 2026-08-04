@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6">
-      <h1 className="mb-8 font-heading text-4xl font-bold text-brand-navy">
+      <h1 className="mb-8 font-heading text-4xl font-bold text-brand-charcoal">
         About {siteConfig.name}
       </h1>
 

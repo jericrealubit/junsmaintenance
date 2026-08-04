@@ -25,14 +25,14 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#003868",
+          backgroundColor: "#171717",
           fontFamily: "sans-serif",
           padding: "0 100px",
         }}
       >
         {/* Logo's wordmark is navy-on-transparent, so it needs its native
-            light background — placing it directly on the navy canvas below
-            would make the "Jun's" script and pill outline unreadable. */}
+            light background — placing it directly on the charcoal canvas
+            below would make the "Jun's" script and pill outline unreadable. */}
         <div
           style={{
             display: "flex",

@@ -38,7 +38,7 @@ export function CTASection({
     return (
       <div
         className={cn(
-          "flex flex-col items-start gap-4 rounded-xl bg-brand-navy px-6 py-8 text-white",
+          "flex flex-col items-start gap-4 rounded-xl bg-brand-charcoal px-6 py-8 text-white",
           className
         )}
       >
@@ -48,7 +48,7 @@ export function CTASection({
   }
 
   return (
-    <section className={cn("bg-brand-navy text-white", className)}>
+    <section className={cn("bg-brand-charcoal text-white", className)}>
       <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-4 px-4 py-16 sm:px-6">
         {content}
       </div>

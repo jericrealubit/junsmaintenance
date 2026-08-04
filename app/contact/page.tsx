@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
-      <h1 className="mb-4 font-heading text-4xl font-bold text-brand-navy">
+      <h1 className="mb-4 font-heading text-4xl font-bold text-brand-charcoal">
         Get a Free Quote
       </h1>
       <p className="mb-10 max-w-2xl text-muted-foreground">
@@ -30,12 +30,12 @@ export default function ContactPage() {
               Contact Details
             </h2>
             <p className="text-sm text-muted-foreground">
-              <a href={siteConfig.phoneHref} className="hover:text-brand-navy">
+              <a href={siteConfig.phoneHref} className="hover:text-brand-orange">
                 {siteConfig.phone}
               </a>
             </p>
             <p className="text-sm text-muted-foreground">
-              <a href={`mailto:${siteConfig.email}`} className="hover:text-brand-navy">
+              <a href={`mailto:${siteConfig.email}`} className="hover:text-brand-orange">
                 {siteConfig.email}
               </a>
             </p>

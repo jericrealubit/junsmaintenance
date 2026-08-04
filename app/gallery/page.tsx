@@ -11,7 +11,7 @@ export default function GalleryPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
       <div className="mb-8 max-w-2xl">
-        <h1 className="mb-4 font-heading text-4xl font-bold text-brand-navy">
+        <h1 className="mb-4 font-heading text-4xl font-bold text-brand-charcoal">
           Gallery
         </h1>
         <p className="text-muted-foreground">

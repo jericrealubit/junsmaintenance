@@ -18,7 +18,7 @@ export function ServiceCategoryPage({ service }: { service: ServiceCategory }) {
           <Icon className="size-6 text-white" />
         </div>
       )}
-      <h1 className="mb-4 font-heading text-4xl font-bold text-brand-navy">
+      <h1 className="mb-4 font-heading text-4xl font-bold text-brand-charcoal">
         {service.name}
       </h1>
       <p className="mb-8 max-w-2xl text-muted-foreground">

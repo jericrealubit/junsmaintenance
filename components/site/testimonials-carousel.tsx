@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
 
 import {
@@ -21,35 +21,24 @@ const featuredTestimonials = testimonials.filter(
   (t) => t.quote !== AUTO_GENERATED_QUOTE && t.quote.length > 20
 );
 
-function subscribeToReducedMotion(onChange: () => void) {
-  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-function getReducedMotionSnapshot() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    subscribeToReducedMotion,
-    getReducedMotionSnapshot,
-    () => false // server snapshot — no matchMedia during SSR
-  );
-}
-
 export function TestimonialsCarousel() {
-  const prefersReducedMotion = usePrefersReducedMotion();
   const [autoplay] = useState(() =>
-    Autoplay({ delay: 4000, stopOnMouseEnter: true, stopOnInteraction: false })
+    Autoplay({
+      delay: 4000,
+      stopOnMouseEnter: true,
+      stopOnInteraction: false,
+      // reduced-motion users still get autoplay, just as an instant (non-animated) slide change
+      jump:
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    })
   );
 
   return (
     <div className="sm:px-12">
       <Carousel
         opts={{ align: "start", loop: true }}
-        plugins={prefersReducedMotion ? [] : [autoplay]}
+        plugins={[autoplay]}
         className="w-full"
       >
         <CarouselContent>

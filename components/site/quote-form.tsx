@@ -152,7 +152,7 @@ export function QuoteForm() {
             Send Quote Request
           </Button>
           {submitted && (
-            <p className="mt-2 text-sm text-brand-green">
+            <p className="mt-2 text-sm text-green-700">
               Thanks — your request was logged to the browser console. Email
               delivery isn&apos;t wired up yet (see PLAN.md &gt; Blocking
               Items).

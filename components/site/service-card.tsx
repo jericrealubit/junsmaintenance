@@ -24,7 +24,7 @@ export function ServiceCard({
   return (
     <Link href={`/services/${service.slug}`} className="group/link block h-full">
       <Card
-        className={`h-full border-t-4 ${accent.border} shadow-sm transition-all duration-200 group-hover/link:-translate-y-1 group-hover/link:shadow-lg`}
+        className={`h-full border-t-4 ${accent.border} ${accent.surface} shadow-sm transition-all duration-200 group-hover/link:-translate-y-1 group-hover/link:shadow-lg`}
       >
         <CardHeader>
           {Icon && (
@@ -47,8 +47,8 @@ export function ServiceCard({
               Placeholder description — written in PLAN.md Phase 3.
             </p>
           )}
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-brand-navy">
-            View service <ArrowRight className="size-3.5" />
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-brand-orange">
+            View service <ArrowRight className="size-3.5 transition-transform group-hover/link:translate-x-0.5" />
           </span>
         </CardContent>
       </Card>
