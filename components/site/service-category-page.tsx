@@ -21,10 +21,7 @@ export function ServiceCategoryPage({ service }: { service: ServiceCategory }) {
       <h1 className="mb-4 font-heading text-4xl font-bold text-brand-charcoal">
         {service.name}
       </h1>
-      <p className="mb-8 max-w-2xl text-muted-foreground">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder
-        description for {service.name} — written in PLAN.md Phase 3.
-      </p>
+      <p className="mb-8 max-w-2xl text-muted-foreground">{service.description}</p>
 
       {service.subServices.length > 0 && (
         <div className="mb-10">

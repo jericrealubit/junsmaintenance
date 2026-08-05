@@ -5,7 +5,7 @@ export type Service = {
   slug: string;
   name: string;
   subServices: string[];
-  description?: string; // written per PLAN.md Phase 3
+  description?: string;
 };
 
 export type ServiceCategory = Service;
@@ -15,11 +15,15 @@ export const services: ServiceCategory[] = [
     slug: "bricklaying",
     name: "Bricklaying",
     subServices: ["Extensions", "Alterations & Additions", "Brick Pointing", "Basic Bricklaying"],
+    description:
+      "From new extensions to repairing damaged brickwork, quality bricklaying protects your home's structure and keeps it looking sharp for decades.",
   },
   {
     slug: "concreting",
     name: "Concreting",
     subServices: ["Basic Concreting"],
+    description:
+      "Durable concrete work for driveways, slabs, and paths — laid to handle Perth's weather and everyday wear without cracking or shifting.",
   },
   {
     slug: "paving",
@@ -31,6 +35,8 @@ export const services: ServiceCategory[] = [
       "Driveways",
       "Driveway Paving Repair",
     ],
+    description:
+      "Hard-wearing paving for driveways, paths, and outdoor areas, plus repairs for cracked or uneven pavers so your property stays safe and looking its best.",
   },
   {
     slug: "tiling",
@@ -46,41 +52,57 @@ export const services: ServiceCategory[] = [
       "Grouting & Regrouting",
       "Tile & Grout Cleaning",
     ],
+    description:
+      "Precise tiling for kitchens, bathrooms, and floors, plus regrouting and tile & grout cleaning to bring tired surfaces back to life.",
   },
   {
     slug: "rendering",
     name: "Rendering",
     subServices: ["Cement Render", "Bagging"],
+    description:
+      "Cement render and bagging that smooths and protects exterior walls, giving your home a clean, modern finish that stands up to the elements.",
   },
   {
     slug: "plastering-gyprock",
     name: "Plastering & Gyprock",
     subServices: [],
+    description:
+      "Clean, straight plastering and gyprock work for walls and ceilings — patch repairs through to full sheeting, finished ready to paint.",
   },
   {
     slug: "retaining-walls",
     name: "Retaining Walls",
     subServices: [],
+    description:
+      "Solid retaining walls that hold back soil and level out sloped yards, built to manage drainage and last for years without shifting.",
   },
   {
     slug: "waterproofing",
     name: "Waterproofing",
     subServices: ["Seal Showers"],
+    description:
+      "Reliable waterproofing and shower sealing that stops leaks before they start, protecting your home from costly water damage.",
   },
   {
     slug: "landscaping-gardening",
     name: "Landscaping & Gardening",
     subServices: [],
+    description:
+      "General landscaping and garden work to shape up your outdoor space, from garden beds to full yard makeovers.",
   },
   {
     slug: "garden-maintenance",
     name: "Garden Maintenance",
     subServices: ["Garden Cleanup"],
+    description:
+      "Regular garden maintenance and cleanups that keep your property tidy and easy to enjoy, without the weekend effort.",
   },
   {
     slug: "lawn-turf",
     name: "Lawn & Turf",
     subServices: ["Synthetic Turf Supply & Install", "Artificial Grass Installation"],
+    description:
+      "Synthetic turf and artificial grass supply and installation for a lush, low-maintenance lawn all year round.",
   },
   {
     slug: "handyman",
@@ -94,10 +116,14 @@ export const services: ServiceCategory[] = [
       "Letterbox Installation",
       "Basic Home Maintenance",
     ],
+    description:
+      "From hanging pictures to basic painting and general repairs, our handyman service covers the odd jobs around the house that keep piling up.",
   },
   {
     slug: "patios-driveways",
     name: "Patios & Driveways",
     subServices: ["Patios", "Driveways"],
+    description:
+      "Patios and driveways built to handle daily use while adding real value and street appeal to your property.",
   },
 ];
