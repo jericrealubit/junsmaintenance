@@ -54,8 +54,7 @@ export default function ContactPage() {
               Service Area
             </h2>
             <p className="text-sm text-muted-foreground">
-              Lorem ipsum — suburb list pending confirmation (see PLAN.md
-              &gt; Blocking Items).
+              Within 30km of Caversham, WA.
             </p>
           </div>
 

@@ -41,8 +41,9 @@ export default function AboutPage() {
           Service Area
         </h2>
         <p className="text-muted-foreground">
-          Lorem ipsum dolor sit amet — suburb list pending confirmation from
-          the business owner (see PLAN.md &gt; Blocking Items).
+          We service homes and businesses within 30km of Caversham —
+          covering Perth&apos;s northeastern suburbs, so quality trade work
+          is never far away.
         </p>
       </section>
     </div>

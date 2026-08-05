@@ -115,9 +115,9 @@ export default function Home() {
               Service Area
             </h2>
             <p className="max-w-2xl text-muted-foreground">
-              Lorem ipsum dolor sit amet — placeholder service-area copy and
-              suburb list, pending confirmation from the business owner (see
-              PLAN.md &gt; Blocking Items).
+              We service homes and businesses within 30km of Caversham —
+              covering Perth&apos;s northeastern suburbs, so quality trade
+              work is never far away.
             </p>
           </div>
           <div className="mx-auto flex size-32 shrink-0 items-center justify-center rounded-full bg-brand-orange shadow-lg md:mx-0">

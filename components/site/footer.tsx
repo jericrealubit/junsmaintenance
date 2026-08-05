@@ -69,7 +69,7 @@ export function Footer() {
               {siteConfig.address.suburb}, {siteConfig.address.state}{" "}
               {siteConfig.address.postcode}
             </li>
-            <li className="text-white/60">Service area: TBC</li>
+            <li className="text-white/60">Service area: 30km from Caversham</li>
           </ul>
         </div>
 
