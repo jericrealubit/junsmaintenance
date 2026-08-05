@@ -9,6 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const mapQuery = encodeURIComponent(
+    `${siteConfig.address.street}, ${siteConfig.address.suburb}, ${siteConfig.address.state} ${siteConfig.address.postcode}`
+  );
+
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
       <h1 className="mb-4 font-heading text-4xl font-bold text-brand-charcoal">
@@ -59,8 +63,14 @@ export default function ContactPage() {
             <h2 className="mb-2 font-heading text-xl font-semibold">
               Map
             </h2>
-            <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground">
-              Map embed placeholder
+            <div className="aspect-square w-full overflow-hidden rounded-xl bg-muted">
+              <iframe
+                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+                title={`Map showing ${siteConfig.address.street}, ${siteConfig.address.suburb}`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0"
+              />
             </div>
           </div>
         </div>

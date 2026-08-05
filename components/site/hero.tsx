@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/constants";
 // transform, which most browsers don't render since <pattern> is a paint
 // server, not a rendered box. Colors are hardcoded (not CSS vars) because a
 // data: URI is a standalone document with no access to the page's styles.
-const BRICK_TILE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><rect x="2" y="2" width="56" height="26" fill="#DC5810" fill-opacity="0.16"/><g stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" fill="none"><path d="M0 0H120M0 30H120M0 60H120"/><path d="M0 0V30M60 0V30M120 0V30"/><path d="M30 30V60M90 30V60"/></g></svg>`;
+const BRICK_TILE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><rect x="2" y="2" width="56" height="26" fill="#DC5810" fill-opacity="0.24"/><g stroke="#ffffff" stroke-opacity="0.16" stroke-width="1" fill="none"><path d="M0 0H120M0 30H120M0 60H120"/><path d="M0 0V30M60 0V30M120 0V30"/><path d="M30 30V60M90 30V60"/></g></svg>`;
 const BRICK_TILE_URL = `url("data:image/svg+xml,${encodeURIComponent(BRICK_TILE_SVG)}")`;
 
 type HeroCta = {

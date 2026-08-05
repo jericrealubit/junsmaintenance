@@ -54,73 +54,77 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Button
-          asChild
-          size="icon"
-          aria-label={`Call ${siteConfig.shortName}`}
-          className="size-11 shrink-0 rounded-full bg-brand-orange text-white hover:bg-brand-orange/90"
-        >
-          <a href={siteConfig.phoneHref}>
-            <Phone className="size-5" />
-          </a>
-        </Button>
+        <div className="ml-auto flex items-center gap-2">
+          <Button
+            asChild
+            className="shrink-0 gap-2 rounded-full bg-brand-orange text-white hover:bg-brand-orange/90"
+          >
+            <a href={siteConfig.phoneHref}>
+              <Phone className="size-4" />
+              <span>{siteConfig.phone}</span>
+            </a>
+          </Button>
 
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              variant="outline"
-              size="icon"
-              className="md:hidden"
-              aria-label="Open menu"
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="md:hidden"
+                aria-label="Open menu"
+              >
+                <Menu />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-full overflow-y-auto sm:max-w-sm"
             >
-              <Menu />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-sm">
-            <SheetHeader>
-              <SheetTitle>{siteConfig.name}</SheetTitle>
-            </SheetHeader>
+              <SheetHeader>
+                <SheetTitle>{siteConfig.name}</SheetTitle>
+              </SheetHeader>
 
-            <nav className="flex flex-col gap-1 px-4">
-              {navLinks.map((link) => (
-                <SheetClose asChild key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="rounded-md px-3 py-2 text-base font-medium hover:bg-muted"
-                  >
-                    {link.label}
-                  </Link>
+              <nav className="flex flex-col gap-1 px-4">
+                {navLinks.map((link) => (
+                  <SheetClose asChild key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="rounded-md px-3 py-2 text-base font-medium hover:bg-muted"
+                    >
+                      {link.label}
+                    </Link>
+                  </SheetClose>
+                ))}
+              </nav>
+
+              <Separator />
+
+              <div className="flex flex-col gap-1 px-4">
+                <p className="mb-1 px-3 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  All Services
+                </p>
+                {services.map((service) => (
+                  <SheetClose asChild key={service.slug}>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="rounded-md px-3 py-1.5 text-sm text-foreground/80 hover:bg-muted"
+                    >
+                      {service.name}
+                    </Link>
+                  </SheetClose>
+                ))}
+              </div>
+
+              <SheetFooter>
+                <SheetClose asChild>
+                  <Button asChild className="w-full">
+                    <Link href="/contact">Get a Quote</Link>
+                  </Button>
                 </SheetClose>
-              ))}
-            </nav>
-
-            <Separator />
-
-            <div className="flex flex-col gap-1 px-4">
-              <p className="mb-1 px-3 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                All Services
-              </p>
-              {services.map((service) => (
-                <SheetClose asChild key={service.slug}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="rounded-md px-3 py-1.5 text-sm text-foreground/80 hover:bg-muted"
-                  >
-                    {service.name}
-                  </Link>
-                </SheetClose>
-              ))}
-            </div>
-
-            <SheetFooter>
-              <SheetClose asChild>
-                <Button asChild className="w-full">
-                  <Link href="/contact">Get a Quote</Link>
-                </Button>
-              </SheetClose>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
