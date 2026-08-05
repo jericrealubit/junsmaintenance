@@ -1,10 +1,10 @@
 import { services } from "@/content/services";
 import { siteConfig } from "@/lib/constants";
 
-// areaServed is intentionally omitted — the suburb/service-area list hasn't
-// been confirmed by the business owner yet (see PLAN.md > Blocking Items).
-// Street address is omitted too (home-based sole trader) — locality/region/
-// postcode only, matching what's already shown on the Footer/Contact pages.
+// Street address is intentionally omitted (home-based sole trader) —
+// locality/region/postcode only, matching what's already shown on the
+// Footer/Contact pages. areaServed uses a plain-text radius rather than a
+// GeoCircle with coordinates, for the same privacy reason.
 export function getLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
@@ -23,6 +23,7 @@ export function getLocalBusinessSchema() {
       postalCode: siteConfig.address.postcode,
       addressCountry: "AU",
     },
+    areaServed: "Within 30km of Caversham, WA",
     sameAs: [siteConfig.social.hipages, siteConfig.social.facebook],
     serviceType: services.map((service) => service.name),
   };
