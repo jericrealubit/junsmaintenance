@@ -29,9 +29,11 @@ export function ServiceCard({
         <CardHeader>
           {Icon && (
             <div
-              className={`mb-1 flex size-11 items-center justify-center rounded-full ${accent.badge}`}
+              className={`mb-1 flex size-11 items-center justify-center rounded-full border-2 border-transparent ${accent.badge} transition-colors duration-200 ${accent.hoverBadgeLink}`}
             >
-              <Icon className="size-5 text-white" />
+              <Icon
+                className={`size-5 text-white transition-colors duration-200 ${accent.hoverTextLink}`}
+              />
             </div>
           )}
           <CardTitle>{service.name}</CardTitle>

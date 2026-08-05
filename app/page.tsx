@@ -66,13 +66,15 @@ export default function Home() {
             return (
               <Card
                 key={prop.title}
-                className={`border-t-4 ${accent.border} ${accent.surface} shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md`}
+                className={`group border-t-4 ${accent.border} ${accent.surface} shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md`}
               >
                 <CardHeader>
                   <div
-                    className={`mb-2 flex size-11 items-center justify-center rounded-full ${accent.badge}`}
+                    className={`mb-2 flex size-11 items-center justify-center rounded-full border-2 border-transparent ${accent.badge} transition-colors duration-200 ${accent.hoverBadge}`}
                   >
-                    <Icon className="size-5 text-white" />
+                    <Icon
+                      className={`size-5 text-white transition-colors duration-200 ${accent.hoverText}`}
+                    />
                   </div>
                   <CardTitle className="text-base">{prop.title}</CardTitle>
                   <CardDescription>{prop.description}</CardDescription>

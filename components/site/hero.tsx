@@ -37,10 +37,10 @@ export function Hero({ heading, subheading, primaryCta, secondaryCta }: HeroProp
           (hairline mortar lines + one accent brick per tile) so it reads as
           ambient texture rather than a literal photo. Drifts slowly upward
           via animate-brick-rise (see globals.css), like a wall continuously
-          being laid; disabled for prefers-reduced-motion. */}
+          being laid. */}
       <div
         aria-hidden
-        className="absolute inset-0 animate-brick-rise motion-reduce:animate-none"
+        className="absolute inset-0 animate-brick-rise"
         style={{
           backgroundImage: BRICK_TILE_URL,
           backgroundSize: "120px 60px",
