@@ -14,7 +14,7 @@ type CTASectionProps = {
 
 export function CTASection({
   heading = "Get a Free Quote Today",
-  subheading = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  subheading = "Free, no-obligation quotes — servicing up to 30km from Caversham. Licensed, insured, and ready when you are.",
   ctaLabel = "Get a Free Quote",
   ctaHref = "/contact",
   variant = "section",
