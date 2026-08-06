@@ -15,8 +15,8 @@ export default function GalleryPage() {
           Gallery
         </h1>
         <p className="text-muted-foreground">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Real photos
-          of completed work go here — see PLAN.md &gt; Blocking Items.
+          A look at recent bricklaying, paving, tiling, and general
+          maintenance work completed across Perth.
         </p>
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">

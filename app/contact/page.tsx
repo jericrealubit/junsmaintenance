@@ -19,8 +19,9 @@ export default function ContactPage() {
         Get a Free Quote
       </h1>
       <p className="mb-10 max-w-2xl text-muted-foreground">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder
-        intro copy — written in PLAN.md Phase 3.
+        Tell us about the job and we&apos;ll get back to you with a free,
+        no-obligation quote — servicing homes and businesses within 30km of
+        Caversham.
       </p>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
