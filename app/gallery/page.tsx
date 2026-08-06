@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+
+import { services } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description: "Photos of past work from Jun's Maintenance Service.",
 };
 
-const placeholderCount = 9;
+const galleryPhotos = services.flatMap((service) =>
+  (service.photos ?? []).map((src) => ({ src, service: service.name }))
+);
 
 export default function GalleryPage() {
   return (
@@ -20,12 +25,18 @@ export default function GalleryPage() {
         </p>
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {Array.from({ length: placeholderCount }).map((_, i) => (
+        {galleryPhotos.map((photo) => (
           <div
-            key={i}
-            className="flex aspect-square items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground"
+            key={photo.src}
+            className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted"
           >
-            Photo placeholder
+            <Image
+              src={photo.src}
+              alt={`${photo.service} work completed by Jun's Maintenance Service`}
+              fill
+              className="object-cover"
+              sizes="(min-width: 640px) 33vw, 50vw"
+            />
           </div>
         ))}
       </div>

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -17,17 +16,8 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { services } from "@/content/services";
-
-const quoteFormSchema = z.object({
-  name: z.string().min(2, "Please enter your name."),
-  phone: z.string().min(8, "Please enter a valid phone number."),
-  email: z.string().email("Please enter a valid email address."),
-  suburb: z.string().min(2, "Please enter your suburb."),
-  service: z.string().min(1, "Please select a service."),
-  message: z.string().min(10, "Please add a few details about the job."),
-});
-
-type QuoteFormValues = z.infer<typeof quoteFormSchema>;
+import { siteConfig } from "@/lib/constants";
+import { quoteFormSchema, type QuoteFormValues } from "@/lib/schemas/quote";
 
 const defaultValues: QuoteFormValues = {
   name: "",
@@ -45,15 +35,31 @@ export function QuoteForm() {
     control,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<QuoteFormValues>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues,
   });
 
   function onSubmit(values: QuoteFormValues) {
-    // No email backend yet — see PLAN.md > Blocking Items. Logging for now.
-    console.log("Quote request submitted:", values);
+    const serviceName =
+      services.find((s) => s.slug === values.service)?.name ?? values.service;
+    const subject = `Quote Request — ${serviceName} (${values.suburb})`;
+    const body = [
+      `Name: ${values.name}`,
+      `Phone: ${values.phone}`,
+      `Email: ${values.email}`,
+      `Suburb: ${values.suburb}`,
+      `Service: ${serviceName}`,
+      "",
+      "Message:",
+      values.message,
+    ].join("\n");
+
+    const link = document.createElement("a");
+    link.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    link.click();
+
     setSubmitted(true);
     reset();
   }
@@ -148,14 +154,13 @@ export function QuoteForm() {
         </Field>
 
         <div>
-          <Button type="submit" size="lg" disabled={isSubmitting}>
+          <Button type="submit" size="lg">
             Send Quote Request
           </Button>
           {submitted && (
             <p className="mt-2 text-sm text-green-700">
-              Thanks — your request was logged to the browser console. Email
-              delivery isn&apos;t wired up yet (see PLAN.md &gt; Blocking
-              Items).
+              Thanks — we&apos;ve opened your email app with your request
+              ready to go. Just hit send from there.
             </p>
           )}
         </div>

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Badge } from "@/components/ui/badge";
 import { CTASection } from "@/components/site/cta-section";
 import { services, type ServiceCategory } from "@/content/services";
@@ -38,9 +40,28 @@ export function ServiceCategoryPage({ service }: { service: ServiceCategory }) {
         </div>
       )}
 
-      <div className="mb-10 flex aspect-video w-full items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground">
-        Photo placeholder
-      </div>
+      {service.photos && service.photos.length > 0 ? (
+        <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {service.photos.map((photo) => (
+            <div
+              key={photo}
+              className="relative aspect-video w-full overflow-hidden rounded-xl bg-muted"
+            >
+              <Image
+                src={photo}
+                alt={`${service.name} work completed by Jun's Maintenance Service`}
+                fill
+                className="object-cover"
+                sizes="(min-width: 640px) 50vw, 100vw"
+              />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="mb-10 flex aspect-video w-full items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground">
+          Photo placeholder
+        </div>
+      )}
 
       <CTASection
         variant="card"
