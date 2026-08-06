@@ -17,9 +17,9 @@ export default function ServicesPage() {
           Our Services
         </h1>
         <p className="text-muted-foreground">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder
-          intro copy for the full services listing — written in PLAN.md Phase
-          3.
+          One team, every trade you need for your home — from bricklaying and
+          concreting to rendering, paving, and general handyman work. Browse
+          our services below or get in touch for a free, no-obligation quote.
         </p>
       </div>
       <ServiceGrid services={services} />
