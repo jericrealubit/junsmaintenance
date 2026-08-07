@@ -1,17 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Star } from "lucide-react";
+import { Star, type LucideIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import type { CardAccent } from "@/lib/accent-colors";
+import { BRICK_TILE_SIZE, BRICK_TILE_URL } from "@/lib/brick-pattern";
 import { siteConfig } from "@/lib/constants";
-
-// Running-bond brick tile (mortar hairlines + one accent brick), tiled as a
-// background-image so its drift can be animated via background-position —
-// far more broadly supported than animating an SVG <pattern>'s own
-// transform, which most browsers don't render since <pattern> is a paint
-// server, not a rendered box. Colors are hardcoded (not CSS vars) because a
-// data: URI is a standalone document with no access to the page's styles.
-const BRICK_TILE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><rect x="2" y="2" width="56" height="26" fill="#DC5810" fill-opacity="0.24"/><g stroke="#ffffff" stroke-opacity="0.16" stroke-width="1" fill="none"><path d="M0 0H120M0 30H120M0 60H120"/><path d="M0 0V30M60 0V30M120 0V30"/><path d="M30 30V60M90 30V60"/></g></svg>`;
-const BRICK_TILE_URL = `url("data:image/svg+xml,${encodeURIComponent(BRICK_TILE_SVG)}")`;
 
 type HeroCta = {
   label: string;
@@ -23,45 +17,122 @@ type HeroProps = {
   subheading?: string;
   primaryCta?: HeroCta;
   secondaryCta?: HeroCta;
+  /** Background photo. Without one the hero falls back to flat charcoal. */
+  image?: string;
+  /**
+   * CSS object-position for `image`. Only worth setting when the source is
+   * much taller than the hero band and the default centre crop misses the
+   * subject — the service heroes are already near 16:9 and need nothing.
+   */
+  imagePosition?: string;
+  /** Category icon badge, shown above the heading. Needs `accent` for color. */
+  icon?: LucideIcon;
+  accent?: CardAccent;
+  /** "compact" trims the vertical padding for interior pages. */
+  size?: "default" | "compact";
 };
 
-export function Hero({ heading, subheading, primaryCta, secondaryCta }: HeroProps) {
+export function Hero({
+  heading,
+  subheading,
+  primaryCta,
+  secondaryCta,
+  image,
+  imagePosition,
+  icon: Icon,
+  accent,
+  size = "default",
+}: HeroProps) {
   return (
     <section className="relative overflow-hidden">
-      {/* PHOTO HOOK: swap this div for a next/image fill background once real
-          work photos are supplied (CLAUDE.md > Open Questions). Keep the
-          texture/glow/gradient layers below as an overlay on top of the photo
-          for text legibility. */}
-      <div aria-hidden className="absolute inset-0 bg-brand-charcoal" />
+      {/* The photo (when supplied) sits at the bottom of the stack; the
+          texture/glow/gradient layers below all paint on top of it so the
+          white heading stays legible over any image. */}
+      {image ? (
+        <Image
+          src={image}
+          // Decorative: the heading names the service, so a description here
+          // would only be announced twice. These are also stock photos, not
+          // Jun's own jobs — worth not implying otherwise in alt text.
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+          // Inline rather than a Tailwind class: the value comes in at runtime,
+          // and the JIT scanner only emits CSS for literal class names.
+          style={imagePosition ? { objectPosition: imagePosition } : undefined}
+        />
+      ) : (
+        <div aria-hidden className="absolute inset-0 bg-brand-charcoal" />
+      )}
       {/* Running-bond brick motif — a nod to the core trade, kept subtle
           (hairline mortar lines + one accent brick per tile) so it reads as
           ambient texture rather than a literal photo. Drifts slowly upward
           via animate-brick-rise (see globals.css), like a wall continuously
-          being laid. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 animate-brick-rise"
-        style={{
-          backgroundImage: BRICK_TILE_URL,
-          backgroundSize: "120px 60px",
-          backgroundRepeat: "repeat",
-        }}
-      />
+          being laid. Skipped over a photo, where it only adds noise — the
+          photo is already the texture. */}
+      {!image && (
+        <div
+          aria-hidden
+          className="absolute inset-0 animate-brick-rise"
+          style={{
+            backgroundImage: BRICK_TILE_URL,
+            backgroundSize: BRICK_TILE_SIZE,
+            backgroundRepeat: "repeat",
+          }}
+        />
+      )}
       <div
         aria-hidden
         className="absolute -top-24 -right-24 size-[36rem] rounded-full bg-brand-orange/20 blur-3xl"
       />
+      {/* Lighter over a photo so the image still reads, but heavy enough on
+          the left — where the copy sits — to keep white text legible. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-brand-charcoal/95 via-brand-charcoal/85 to-brand-charcoal/40"
+        className={`absolute inset-0 bg-gradient-to-r ${
+          image
+            ? "from-brand-charcoal/85 via-brand-charcoal/60 to-brand-charcoal/15"
+            : "from-brand-charcoal/95 via-brand-charcoal/85 to-brand-charcoal/40"
+        }`}
       />
 
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 py-28 sm:px-6 sm:py-36 animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <h1 className="max-w-2xl font-heading text-5xl font-bold tracking-tight text-white sm:text-6xl">
-          {heading}
-        </h1>
+      <div
+        // Top padding runs heavier than the bottom: the navbar floats over this
+        // section (it gives back its own height on hero routes — see
+        // components/site/navbar.tsx) so the first 64px sit under the bar.
+        className={`relative mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 animate-in fade-in slide-in-from-bottom-4 duration-700 ${
+          size === "compact" ? "pt-28 pb-20 sm:pt-32 sm:pb-24" : "pt-36 pb-28 sm:pt-44 sm:pb-36"
+        }`}
+      >
+        {/* Badge and heading are one lockup rather than stacked rows. On a row
+            of its own the badge reads as an orphan dot; its job is to echo the
+            card the visitor just clicked, so it belongs beside the name. The
+            hairline ring keeps it from dissolving into a dark photo. */}
+        {/* items-start, not center: long names wrap to two lines on a phone,
+            and a centred badge then sits in the gap between them. The badge is
+            sized to the heading's line box so top-aligning lands it on the
+            first line. */}
+        <div className="flex items-start gap-4">
+          {Icon && accent && (
+            <span
+              className={`flex size-12 shrink-0 items-center justify-center rounded-full shadow-lg ring-1 ring-white/25 sm:size-14 ${accent.badge}`}
+            >
+              <Icon className="size-6 text-white sm:size-7" />
+            </span>
+          )}
+          <h1 className="max-w-2xl font-heading text-5xl font-bold tracking-tight text-white sm:text-6xl">
+            {heading}
+          </h1>
+        </div>
         {subheading && (
-          <p className="max-w-xl text-lg text-white/85">{subheading}</p>
+          // Full white over a photo: /85 measured ~5:1 against the brightest
+          // heroes (tiling, plastering), which passes AA but leaves little
+          // margin for an older audience — see CLAUDE.md > Coding Standards.
+          <p className={`max-w-xl text-lg ${image ? "text-white" : "text-white/85"}`}>
+            {subheading}
+          </p>
         )}
         {(primaryCta || secondaryCta) && (
           <div className="flex flex-col gap-3 sm:flex-row">

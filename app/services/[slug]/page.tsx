@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: service.name,
-    description: `Placeholder description for ${service.name} — written in PLAN.md Phase 3.`,
+    description: service.description,
   };
 }
 

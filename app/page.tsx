@@ -50,54 +50,55 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <Hero
+        image="/images/hero-home.webp"
         heading={siteConfig.name}
         subheading="Perth's trusted tradesman for bricklaying, concreting, paving, tiling, rendering, and general home maintenance. With 17+ years of hands-on experience, we deliver quality workmanship you can rely on — done right the first time."
         primaryCta={{ label: "Get a Free Quote", href: "/contact" }}
         secondaryCta={{ label: "View Services", href: "/services" }}
       />
 
-      {/* Why choose us — white */}
+      {/* Featured services — white */}
       <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="mb-8 font-heading text-3xl font-bold">Why Choose Us</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {valueProps.map((prop, i) => {
-            const accent = getAccent(i);
-            const Icon = prop.icon;
-            return (
-              <Card
-                key={prop.title}
-                className={`group border-t-4 ${accent.border} ${accent.surface} shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md`}
-              >
-                <CardHeader>
-                  <div
-                    className={`mb-2 flex size-11 items-center justify-center rounded-full border-2 border-transparent ${accent.badge} transition-colors duration-200 ${accent.hoverBadge}`}
-                  >
-                    <Icon
-                      className={`size-5 text-white transition-colors duration-200 ${accent.hoverText}`}
-                    />
-                  </div>
-                  <CardTitle className="text-base">{prop.title}</CardTitle>
-                  <CardDescription>{prop.description}</CardDescription>
-                </CardHeader>
-              </Card>
-            );
-          })}
+        <div className="mb-8 flex items-center justify-between">
+          <h2 className="font-heading text-3xl font-bold">Our Services</h2>
+          <Link
+            href="/services"
+            className="text-sm font-medium text-brand-orange hover:underline"
+          >
+            View All Services &rarr;
+          </Link>
         </div>
+        <ServiceGrid services={featuredServices} />
       </section>
 
-      {/* Featured services — light grey */}
+      {/* Why choose us — light grey */}
       <section className="border-t bg-muted">
         <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
-          <div className="mb-8 flex items-center justify-between">
-            <h2 className="font-heading text-3xl font-bold">Our Services</h2>
-            <Link
-              href="/services"
-              className="text-sm font-medium text-brand-orange hover:underline"
-            >
-              View All Services &rarr;
-            </Link>
+          <h2 className="mb-8 font-heading text-3xl font-bold">Why Choose Us</h2>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {valueProps.map((prop, i) => {
+              const accent = getAccent(i);
+              const Icon = prop.icon;
+              return (
+                <Card
+                  key={prop.title}
+                  className={`group border-t-4 ${accent.border} ${accent.surface} shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md`}
+                >
+                  <CardHeader>
+                    <div
+                      className={`mb-2 flex size-11 items-center justify-center rounded-full border-2 border-transparent ${accent.badge} transition-colors duration-200 ${accent.hoverBadge}`}
+                    >
+                      <Icon
+                        className={`size-5 text-white transition-colors duration-200 ${accent.hoverText}`}
+                      />
+                    </div>
+                    <CardTitle className="text-base">{prop.title}</CardTitle>
+                    <CardDescription>{prop.description}</CardDescription>
+                  </CardHeader>
+                </Card>
+              );
+            })}
           </div>
-          <ServiceGrid services={featuredServices} />
         </div>
       </section>
 

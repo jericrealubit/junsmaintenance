@@ -1,6 +1,6 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "name": "Jun's Maintenance Service",
+  "short_name": "Jun's Maintenance",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

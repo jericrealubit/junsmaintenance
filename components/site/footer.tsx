@@ -12,12 +12,15 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
         <div className="flex flex-col gap-3 md:col-span-1">
           <Link href="/" className="flex items-center gap-2">
+            {/* The badge mark, not the full logo: at 40px the wordmark inside
+                logo.png is illegible. Sized 66x40 to match the mark's ~1.65:1
+                aspect — a square box would squash it. */}
             <Image
-              src="/images/logo.png"
+              src="/images/logo-mark.png"
               alt={siteConfig.name}
-              width={40}
+              width={66}
               height={40}
-              className="h-10 w-10"
+              className="h-10 w-auto"
             />
             <span className="font-heading text-base font-semibold">
               {siteConfig.shortName}
