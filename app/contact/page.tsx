@@ -40,7 +40,10 @@ export default function ContactPage() {
               </a>
             </p>
             <p className="text-sm text-muted-foreground">
-              <a href={`mailto:${siteConfig.email}`} className="hover:text-brand-orange">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="text-brand-orange underline-offset-2 hover:underline"
+              >
                 {siteConfig.email}
               </a>
             </p>

@@ -60,7 +60,7 @@ export function Footer() {
             <li>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="hover:text-brand-orange"
+                className="text-brand-orange underline-offset-2 hover:underline"
               >
                 {siteConfig.email}
               </a>
